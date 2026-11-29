@@ -14,6 +14,7 @@ Een verzameling praktische PowerShell-scripts voor het beheer van Active Directo
 | [ActiveDirectory](ActiveDirectory) | [Copy-ADGroupMembership.ps1](ActiveDirectory/Copy-ADGroupMembership.ps1) | Kopieert groepslidmaatschappen van een brongebruiker naar een doelgebruiker (op e-mailadres). |
 | [Exchange](Exchange) | [New-SharedRemoteMailbox.ps1](Exchange/New-SharedRemoteMailbox.ps1) | Maakt een shared remote mailbox aan (hybrid) en zet de AD Description. |
 | [Microsoft365/EntraID](Microsoft365/EntraID) | [Remove-StaleAzureADDevices.ps1](Microsoft365/EntraID/Remove-StaleAzureADDevices.ps1) | Exporteert en verwijdert Entra ID-apparaten die al X dagen niet zijn aangemeld (Microsoft Graph). |
+| [Microsoft365/Intune](Microsoft365/Intune) | [Get-AutopilotHardwareHash.ps1](Microsoft365/Intune/Get-AutopilotHardwareHash.ps1) + [GetAutoPilot.cmd](Microsoft365/Intune/GetAutoPilot.cmd) | Leest de Windows Autopilot hardware hash uit en schrijft een Intune-importbestand (CSV). Zonder WinRM; geschikt voor een USB-stick en OOBE (Shift+F10). |
 | [Microsoft365/Purview](Microsoft365/Purview) | [Remove-EmailFromSender.ps1](Microsoft365/Purview/Remove-EmailFromSender.ps1) | Zoekt via Content Search alle mails van een afzender en soft-delete ze na bevestiging. |
 | [Reporting](Reporting) | [Get-UserLastLogonReport.ps1](Reporting/Get-UserLastLogonReport.ps1) | CSV-rapport van de laatste aanmelding van gebruikers (AD en/of Entra ID). Alleen-lezen. |
 
@@ -29,6 +30,7 @@ Scripts die iets wijzigen of verwijderen ondersteunen **`-WhatIf`** (laat zien w
   - `ImportExcel` (optioneel) voor het Excel-rapport van Compare-UserListToADGroup
   - Exchange Management Shell voor de Exchange-scripts
   - `Microsoft.Graph` voor Entra ID
+  - Geen extra module voor de Autopilot hardware hash (wel beheerdersrechten op het apparaat)
   - `ExchangeOnlineManagement` voor Purview (`Connect-IPPSSession`)
 - Voldoende beheerrechten in de betreffende omgeving
 
@@ -49,6 +51,9 @@ Get-Help .\ActiveDirectory\Copy-ADGroupMembership.ps1 -Full
 # Zonder parameters vraagt het script om de AD-groep en het invoerbestand
 .\ActiveDirectory\Compare-UserListToADGroup.ps1
 .\ActiveDirectory\Compare-UserListToADGroup.ps1 -GroupName 'GRP-App-Voorbeeld' -InputFile 'C:\temp\gebruikers.txt'
+
+# Windows Autopilot hardware hash uitlezen (als Administrator; schrijft AutopilotHWID.csv naast het script)
+.\Microsoft365\Intune\Get-AutopilotHardwareHash.ps1 -Append
 ```
 
 Gedownloade scripts zijn mogelijk geblokkeerd door Windows. Deblokkeer ze met `Unblock-File` of stel een passende execution policy in (bijv. `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`).

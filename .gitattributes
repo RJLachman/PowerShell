@@ -1,0 +1,3 @@
+# Batchbestanden altijd met CRLF opslaan en uitleveren (ook bij "Download raw" op GitHub).
+*.cmd -text
+*.bat -text
