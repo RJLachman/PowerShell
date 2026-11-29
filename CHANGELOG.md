@@ -7,6 +7,14 @@ en dit project volgt [Semantic Versioning](https://semver.org/lang/nl/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-29
+
+### Toegevoegd
+- **Microsoft365/Intune/Get-AutopilotHardwareHash.ps1** – leest het serienummer en de Windows Autopilot hardware hash uit en schrijft een CSV dat Intune direct kan importeren (komma's, geen aanhalingstekens, ANSI/ASCII zonder BOM). Eigen implementatie, zonder WinRM. Controleert beheerdersrechten en WinPE, schrijft nooit een lege regel, ontdubbelt bij `-Append` op hash (en serienummer), zet een met Excel opgeslagen bestand (puntkomma's, lege regels, UTF-16) pas om na een J/N-vraag en met back-up, toont de hash standaard verkort en ondersteunt `-GroupTag`, `-ComputerName`/`-Credential`, `-Shutdown` (alleen na succes, met J/N), `-WhatIf` en `-PassThru`. Duidelijke exitcodes (0–4).
+- **Microsoft365/Intune/GetAutoPilot.cmd** – dubbelklikbestand voor een USB-stick of OOBE (Shift+F10): vraagt zelf om beheerdersrechten, zet geen WinRM aan, start het script met `-ExecutionPolicy Bypass` en toont een duidelijke uitslag. Sluit niet af, tenzij je `-Shutdown` meegeeft.
+- **Microsoft365/Intune/README.md** – gebruik, CSV-eisen van Intune, waarschuwing tegen Excel, probleemoplossing en uitleg wat bewust niet is gepubliceerd (Microsofts `Get-WindowsAutoPilotInfo.ps1`, `shutdown.cmd`, CSV-bestanden met hashes).
+- `.gitattributes` – `.cmd`/`.bat` worden met CRLF opgeslagen, zodat batchbestanden ook via *Download raw* correct werken.
+
 ## [1.3.0] - 2026-11-23
 
 ### Gewijzigd
@@ -59,7 +67,8 @@ Eerste officiële release.
 - Purview: gebruikte de automatische variabele `$sender`.
 - Active Directory: enkele quotes in een e-mailadres konden het AD-filter breken.
 
-[Unreleased]: https://github.com/RJLachman/PowerShell/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/RJLachman/PowerShell/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/RJLachman/PowerShell/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/RJLachman/PowerShell/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/RJLachman/PowerShell/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/RJLachman/PowerShell/compare/v1.1.0...v1.1.1
